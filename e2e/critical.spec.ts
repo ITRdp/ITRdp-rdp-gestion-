@@ -25,6 +25,18 @@ test.describe("críticos @critical", () => {
     await page.getByRole("button", { name: /Enviar enlace/i }).click();
   });
 
+  test("olvidaste muestra error de enlace inválido", async ({ page }) => {
+    await page.goto("/olvidaste?error=enlace");
+    await expect(
+      page.getByRole("alert"),
+    ).toContainText(/enlace de recuperación no es válido|caducó/i);
+  });
+
+  test("auth/confirm sin token redirige a olvidaste", async ({ page }) => {
+    await page.goto("/auth/confirm");
+    await expect(page).toHaveURL(/\/olvidaste\?error=enlace/);
+  });
+
   test("NIT válido e inválido (unidad)", async () => {
     const nit = "900123456";
     const dv = nitCheckDigit(nit);
