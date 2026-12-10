@@ -216,6 +216,8 @@ export async function updateMatterStageStatusAction(
     update.status = patch.status;
     if (patch.status === "cerrado" || patch.status === "archivado") {
       update.closed_at = new Date().toISOString().slice(0, 10);
+    } else if (patch.status === "abierto" || patch.status === "en_pausa") {
+      update.closed_at = null;
     }
   }
 

@@ -26,7 +26,7 @@ export function CourtSuggest({
 
   return (
     <div className="field">
-      <Label htmlFor="court_name">Despacho</Label>
+      <Label htmlFor="court_name">Despacho / Entidad</Label>
       <Input
         id="court_name"
         name="court_name"

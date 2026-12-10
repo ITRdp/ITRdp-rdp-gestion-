@@ -400,22 +400,47 @@ code {
   text-align: center;
 }
 
-.badge-semaforo-verde {
+.badge-semaforo-verde,
+.badge-semaforo-en-tiempo {
   border-color: color-mix(in srgb, var(--success) 40%, transparent);
   color: var(--success);
   background: color-mix(in srgb, var(--success) 10%, white);
 }
 
-.badge-semaforo-amarillo {
+.badge-semaforo-amarillo,
+.badge-semaforo-atencion {
   border-color: color-mix(in srgb, #b8860b 45%, transparent);
   color: #8a6508;
   background: color-mix(in srgb, #d49f69 18%, white);
 }
 
-.badge-semaforo-rojo {
+.badge-semaforo-rojo,
+.badge-semaforo-vencido {
   border-color: color-mix(in srgb, var(--danger) 40%, transparent);
   color: var(--danger);
   background: color-mix(in srgb, var(--danger) 10%, white);
+}
+
+.badge-semaforo-urgente {
+  border-color: color-mix(in srgb, #c45c26 45%, transparent);
+  color: #9a3f12;
+  background: color-mix(in srgb, #c45c26 12%, white);
+}
+
+.semaforo-top-vencido {
+  border-top: 3px solid var(--danger);
+}
+.semaforo-top-urgente {
+  border-top: 3px solid #c45c26;
+}
+.semaforo-top-atencion {
+  border-top: 3px solid #b8860b;
+}
+.semaforo-top-en_tiempo {
+  border-top: 3px solid var(--success);
+}
+.semaforo-top-sin_fecha {
+  border-top: 3px solid var(--line);
 }
 
 .agenda-day-cell {

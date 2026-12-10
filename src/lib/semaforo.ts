@@ -1,7 +1,11 @@
 import { businessDaysUntil } from "@/lib/business-days";
+import {
+  levelFromDays,
+  semaforoMeta,
+  type SemaforoLevel,
+} from "@/lib/semaforo-config";
 
-export type SemaforoLevel = "verde" | "amarillo" | "rojo" | "neutro";
-
+export type { SemaforoLevel };
 export type SemaforoResult = {
   level: SemaforoLevel;
   label: string;
@@ -10,10 +14,8 @@ export type SemaforoResult = {
 };
 
 /**
- * Semáforo por días hábiles hasta la fecha:
- * - verde: > 5
- * - amarillo: 2–5
- * - rojo: ≤ 1 o vencido
+ * Semáforo por días hábiles restantes hasta procedural_deadline.
+ * Umbrales: ver semaforo-config.ts (único lugar TS).
  */
 export function semaforoForDeadline(
   deadlineISO: string | null | undefined,
@@ -21,42 +23,43 @@ export function semaforoForDeadline(
   holidays: Set<string>,
 ): SemaforoResult {
   if (!deadlineISO) {
+    const meta = semaforoMeta("sin_fecha");
     return {
-      level: "neutro",
+      level: "sin_fecha",
       label: "Sin fecha",
       days: null,
-      className: "badge",
+      className: meta.className,
     };
   }
   const days = businessDaysUntil(deadlineISO, todayISO, holidays);
-  if (days < 0) {
-    return {
-      level: "rojo",
-      label: `Vencido (${Math.abs(days)} háb.)`,
-      days,
-      className: "badge badge-semaforo-rojo",
-    };
-  }
-  if (days <= 1) {
-    return {
-      level: "rojo",
-      label: days === 0 ? "Vence hoy" : "1 hábil",
-      days,
-      className: "badge badge-semaforo-rojo",
-    };
-  }
-  if (days <= 5) {
-    return {
-      level: "amarillo",
-      label: `${days} hábiles`,
-      days,
-      className: "badge badge-semaforo-amarillo",
-    };
+  const level = levelFromDays(days);
+  const meta = semaforoMeta(level);
+  let label: string;
+  if (level === "vencido") {
+    label = `Vencido (${Math.abs(days)} háb.)`;
+  } else if (days === 0) {
+    label = "Vence hoy";
+  } else {
+    label = `${days} háb. rest.`;
   }
   return {
-    level: "verde",
-    label: `${days} hábiles`,
+    level,
+    label,
     days,
-    className: "badge badge-semaforo-verde",
+    className: meta.className,
   };
+}
+
+export function semaforoFromRpc(
+  level: string | null | undefined,
+  days: number | null | undefined,
+): SemaforoResult {
+  const lvl = (level as SemaforoLevel) || levelFromDays(days);
+  const meta = semaforoMeta(lvl);
+  let label: string;
+  if (lvl === "sin_fecha" || days == null) label = "Sin fecha";
+  else if (lvl === "vencido") label = `Vencido (${Math.abs(days)} háb.)`;
+  else if (days === 0) label = "Vence hoy";
+  else label = `${days} háb. rest.`;
+  return { level: lvl, label, days: days ?? null, className: meta.className };
 }

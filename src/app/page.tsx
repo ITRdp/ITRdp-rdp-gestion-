@@ -48,7 +48,7 @@ export default async function JornadaPage() {
       )
       .eq("assignee_id", member.id)
       .order("follow_up_date", { ascending: true }),
-    supabase.from("non_business_days").select("day"),
+    supabase.from("non_business_days").select("day, ends_on"),
     supabase
       .from("events")
       .select("id, title, starts_at, event_type, matter_id, matters(code, title)")

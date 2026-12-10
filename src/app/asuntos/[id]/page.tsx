@@ -130,7 +130,7 @@ export default async function MatterDetailPage({
       .select("*")
       .eq("matter_id", id)
       .order("starts_at", { ascending: true }),
-    supabase.from("non_business_days").select("day"),
+    supabase.from("non_business_days").select("day, ends_on"),
     supabase
       .from("task_comments")
       .select(
@@ -295,7 +295,7 @@ export default async function MatterDetailPage({
               <dd className="font-medium">{matter.radicado || "—"}</dd>
             </div>
             <div className="surface rounded-md p-3">
-              <dt className="hint">Despacho / ciudad</dt>
+              <dt className="hint">Despacho / Entidad</dt>
               <dd className="font-medium">
                 {[matter.court_name, matter.city].filter(Boolean).join(" · ") ||
                   "—"}
