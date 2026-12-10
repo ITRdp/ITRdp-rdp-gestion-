@@ -147,6 +147,42 @@ export type MatterTeamMember = {
   created_at: string;
 };
 
+export type MatterReopen = {
+  id: string;
+  matter_id: string;
+  reopened_at: string;
+  reopened_by: string | null;
+  previous_status: "cerrado" | "archivado";
+  previous_closed_at: string | null;
+};
+
+/** Fila de rpc_matters_board */
+export type MatterBoardRow = {
+  id: string;
+  code: string;
+  title: string;
+  status: MatterStatus;
+  stage: MatterStage;
+  matter_type: string;
+  priority: string;
+  area: string;
+  procedural_deadline: string | null;
+  amount_cop: number | null;
+  opened_at: string | null;
+  closed_at: string | null;
+  client_id: string;
+  client_name: string;
+  responsible_lawyer_id: string;
+  responsible_name: string;
+  court_name: string | null;
+  counterparts: string | null;
+  semaforo_level: string;
+  days_remaining: number | null;
+  age_business_days: number | null;
+  assigned_at: string | null;
+  my_team_role: TeamRoleInMatter | null;
+};
+
 export type Actuacion = {
   id: string;
   matter_id: string;

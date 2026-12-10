@@ -3,7 +3,11 @@
  * Zona: fechas como YYYY-MM-DD (calendario civil, sin TZ).
  */
 
-export type NonBusinessDay = { day: string; name?: string };
+export type NonBusinessDay = {
+  day: string;
+  ends_on?: string | null;
+  name?: string;
+};
 
 function parseISODate(iso: string): Date {
   const [y, m, d] = iso.slice(0, 10).split("-").map(Number);
@@ -31,12 +35,28 @@ export function isBusinessDay(
   return !set.has(iso.slice(0, 10));
 }
 
+/** Expande day→ends_on (inclusivo) + filas de un solo día. */
 export function holidaySet(
   rows: NonBusinessDay[] | string[],
 ): Set<string> {
   const set = new Set<string>();
   for (const r of rows) {
-    set.add(typeof r === "string" ? r.slice(0, 10) : r.day.slice(0, 10));
+    if (typeof r === "string") {
+      set.add(r.slice(0, 10));
+      continue;
+    }
+    const start = r.day.slice(0, 10);
+    const end = (r.ends_on ?? r.day).slice(0, 10);
+    if (end <= start) {
+      set.add(start);
+      continue;
+    }
+    const d = parseISODate(start);
+    const target = parseISODate(end);
+    while (d <= target) {
+      set.add(toISODate(d));
+      d.setDate(d.getDate() + 1);
+    }
   }
   return set;
 }
